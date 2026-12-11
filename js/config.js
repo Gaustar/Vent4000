@@ -146,7 +146,7 @@ export const AERODROME = {
 // ============================================================
 export const OUVERTURE = {
   saisonDebut: { mois: 3, jour: 1 },
-  saisonFin:   { mois: 12, jour: 15 },
+  saisonFin:   { mois: 12, jour: 12 }, // « mi-décembre » ; le club a fini le samedi 12/12 en 2026
   vendrediDebutMois: 5,
   vendrediFinMois: 9,
   heureOuverture: 8.5,
@@ -214,4 +214,4 @@ export const ORTHO_ATTRIBUTION = "Source : Service public de Wallonie (SPW) – 
 /** Repères au sol du radar 20 km : [nom, lat, lon] (centres OpenStreetMap, relevés le 2026-11-01). */
 export const REPERES = [["Namur", 50.4665, 4.8662], ["Gembloux", 50.5597, 4.6943], ["Fleurus", 50.4829, 4.5497], ["Éghezée", 50.5917, 4.9066]];
 
-export const VERSION = "2.10.0";
+export const VERSION = "2.10.1";

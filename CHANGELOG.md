@@ -4,6 +4,11 @@ Toutes les versions notables du projet sont documentées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 versionnage [SemVer](https://semver.org/lang/fr/) (`MAJOR.MINOR.PATCH`).
 
+## [2.10.1] — 2026-12-12
+
+### Modifié
+- Fin de saison habituelle au 12 décembre (au lieu du 15) : le club a fermé le samedi 12/12/2026 et son planning ne couvrait pas le dimanche 13, que l'app proposait donc comme jour ouvert. Une ouverture plus tardive publiée par le club reste affichée (« Ouverture exceptionnelle »).
+
 ## [2.10.0] — 2026-11-14
 
 Revue complète par quatre relecteurs (responsable technique, comité, utilisateur, fiabilité).

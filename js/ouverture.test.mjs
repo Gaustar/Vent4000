@@ -24,11 +24,11 @@ test("Fête nationale belge (21 juillet) toujours fériée", () => {
   assert.equal(estFerie(new Date(2027, 6, 21)), true);
 });
 
-test("dansSaison : 1er mars inclus, 15 décembre inclus, 16 décembre exclu", () => {
+test("dansSaison : 1er mars inclus, 12 décembre inclus, 13 décembre exclu", () => {
   assert.equal(dansSaison(new Date(2026, 2, 1)), true);
   assert.equal(dansSaison(new Date(2026, 1, 28)), false);
-  assert.equal(dansSaison(new Date(2026, 11, 15)), true);
-  assert.equal(dansSaison(new Date(2026, 11, 16)), false);
+  assert.equal(dansSaison(new Date(2026, 11, 12)), true);
+  assert.equal(dansSaison(new Date(2026, 11, 13)), false);
 });
 
 test("Un samedi en pleine saison : 2 créneaux, premier saut à 9h, split 14h, fin au coucher", () => {

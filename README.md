@@ -110,7 +110,7 @@ Historique détaillé version par version dans [CHANGELOG.md](./CHANGELOG.md).
 Vérifié sur paraclubnamur.be (voir §3 du cadre réglementaire) :
 
 - Week-ends et jours fériés belges (computus de Pâques inclus), du 1er mars
-  au 15 décembre. **Sauts du lever au coucher du soleil, dès l'ouverture du
+  au 12 décembre. **Sauts du lever au coucher du soleil, dès l'ouverture du
   club à 8h30** (précisé par un membre le 2026-10-25) : les heures comptent
   à partir de 8h30, ou du lever du soleil s'il est plus tardif.
 - **Pleine saison** : deux créneaux, 8h30 → 14h puis 14h → coucher du soleil.
