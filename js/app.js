@@ -3,7 +3,7 @@
 // ============================================================
 
 import { DZ, NIVEAUX_PRATIQUE, LIENS, RELAIS_CLUB, RELAIS_AVION, ORTHO_WMS, ORTHO_ATTRIBUTION, REPERES, VERSION, LEGAL_BE, AERODROME, MODELES } from "./config.js";
-import { ouvertureReelle, fermeParLeClub, estFerie } from "./ouverture.js";
+import { ouvertureReelle, fermeParLeClub, estFerie, reouverture } from "./ouverture.js";
 import { normaliserProfil, ventMaxEffectif, jourDisponible, convertirVent, exporterProfil, importerProfil,
   UNITES_VENT, THEMES, JOURS_SEMAINE, MARGE_MAX, reprise } from "./profil.js";
 import { phaseVol, distanceKm, relevement, vueDepuis, emprise3857, RAYON_KM, SIGNAL_PERIME_S } from "./avion.js";
@@ -1319,7 +1319,11 @@ function rendreReglages() {
 /** Applique une modification du profil : validée, enregistrée, affichée. */
 /** Ce qu'il faut repasser après une absence (tableau du Paraclub) : accueil + réglages. */
 function rendreReprise() {
-  const r = reprise(etat.reglages);
+  // Hors saison, on se projette au premier jour de la saison suivante.
+  const reouv = reouverture();
+  const r0 = reprise(etat.reglages, reouv ?? new Date());
+  const r = r0 && reouv ? { ...r0, suite: "",
+    texte: `À la réouverture (${reouv.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" })}), ${r0.texte.replace(/^D/, "d")}` } : r0;
   const texte = r ? `${r.texte} ${r.suite}`.trim() : "";
   $("#reprise").hidden = !r;
   $("#reprise").classList.toggle("alerte", !!r?.alerte);

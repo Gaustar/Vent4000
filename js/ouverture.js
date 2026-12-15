@@ -131,6 +131,14 @@ export function statutOuverture(date) {
   return null;
 }
 
+/** Hors saison : premier jour d'ouverture habituel de la saison suivante. En saison : null. */
+export function reouverture(aujourdhui = new Date()) {
+  if (dansSaison(aujourdhui)) return null;
+  const d = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
+  while (!statutOuverture(d)) d.setDate(d.getDate() + 1);
+  return d;
+}
+
 const isoLocal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /**

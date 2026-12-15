@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { paques, feriesBelges, estFerie, dansSaison, statutOuverture, changementHeureOctobre, journeeContinue,
-  ouvertureReelle, fermeParLeClub } from "./ouverture.js";
+  ouvertureReelle, fermeParLeClub, reouverture } from "./ouverture.js";
 
 test("Pâques 2026 tombe le 5 avril (vérifié via référence liturgique)", () => {
   const p = paques(2026);
@@ -150,4 +150,10 @@ test("ouvertureReelle : planning du club prioritaire sur le calendrier habituel"
   assert.equal(ouvertureReelle(new Date(2026, 10, 1), null).source, "habituel");
   // Jour de lecture absent du planning : jamais déclaré fermé.
   assert.equal(ouvertureReelle(new Date(2026, 9, 25), club).source, "habituel");
+});
+
+test("reouverture : premier jour habituel de la saison suivante, null en saison", () => {
+  assert.equal(reouverture(new Date(2026, 5, 13)), null);
+  assert.equal(reouverture(new Date(2026, 11, 15)).toDateString(), new Date(2027, 2, 6).toDateString());
+  assert.equal(reouverture(new Date(2027, 1, 28)).toDateString(), new Date(2027, 2, 6).toDateString());
 });

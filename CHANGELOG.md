@@ -4,6 +4,11 @@ Toutes les versions notables du projet sont documentées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 versionnage [SemVer](https://semver.org/lang/fr/) (`MAJOR.MINOR.PATCH`).
 
+## [2.10.2] — 2026-12-15
+
+### Ajouté
+- Hors saison, la reprise après une absence est calculée pour le premier jour d'ouverture habituel de la saison suivante (« À la réouverture (samedi 6 mars), … ») : chaque membre voit ce qu'il devra repasser d'après son profil.
+
 ## [2.10.1] — 2026-12-12
 
 ### Modifié

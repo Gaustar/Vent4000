@@ -4,7 +4,7 @@
 // avec repli sur la dernière prévision en cache (mode hors-ligne).
 // ============================================================
 
-const CACHE = "vent4000-v2.10.1";   // = VERSION de js/config.js (vérifié par js/version.test.mjs)
+const CACHE = "vent4000-v2.10.2";   // = VERSION de js/config.js (vérifié par js/version.test.mjs)
 const SHELL = [
   "./",
   "./index.html",
